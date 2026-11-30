@@ -58,6 +58,15 @@ bool check(int n) {
 	return false;
 }
 
+bool listaOrdenada() {
+	No* ACTUAL= PRIMEIRO;
+	while ((*ACTUAL).proximo != NULL) {
+		if ((*ACTUAL).numero > (*(*ACTUAL).proximo).numero) return false;
+		ACTUAL = (*ACTUAL).proximo;
+	}
+	return true;
+}
+
 // b - Inicialização da lista com 3 nodes
 void initLista() {
 	PRIMEIRO = new No{ 10, "Ana", NULL };
@@ -124,7 +133,7 @@ void inserir(int n, string nome) {
 		inserirInicio(n, nome);
 		inserirMeio(n, nome);
 		inserirFim(n, nome);
-	} else cout << "\n\tNode NAO inserido" << endl;
+	} else cout << "\n\tNode ja existe..." << endl;
 }
 
 // 6 - remove cabeça 
@@ -174,7 +183,7 @@ void remover(int n) {
 		removerInicio(n);
 		if ((contar() > 2)) removerMeio(n);
 		if ((contar() > 1)) removerFim(n);
-	} else cout << "\n\tNode NAO removido" << endl;
+	} else cout << "\n\tNode nao existe..." << endl;
 }
 
 // a - limpar lista
@@ -203,6 +212,7 @@ int pedirNumero(int numero) {
 	return numero;
 }
 
+// f - trocar 2 nós
 void trocarNos(int n1, int n2) {
 	No* ACTUAL = PRIMEIRO;
 	No* tempA =  new No{ n1, "Fulano", NULL };
@@ -231,6 +241,7 @@ void trocarNos(int n1, int n2) {
 	delete tempB;
 }
 
+// g - inverter lista
 void inverter() {
 	No* ANTERIOR = NULL;
 	No* SEGUINTE = NULL;
@@ -245,6 +256,16 @@ void inverter() {
 		ACTUAL = SEGUINTE;
 	}
 	PRIMEIRO = ANTERIOR;
+}
+
+void ordernar() {
+	No* ACTUAL = PRIMEIRO;
+	while (((*ACTUAL).proximo != NULL) && (listaOrdenada() == false)) {													// enquanto o proximo não for nulo e a lista não estiver ordenada...
+		if ((*ACTUAL).numero > (*(*ACTUAL).proximo).numero) trocarNos((*ACTUAL).numero,(*(*ACTUAL).proximo).numero); 	// se o actual for maior que o proximo, troca os nós...
+		ACTUAL = (*ACTUAL).proximo; 																					// vai iterando...
+		if (((*ACTUAL).proximo == NULL) && (listaOrdenada() == false)) ACTUAL = PRIMEIRO;								// se a lista não estiver ordenada e o proximo for nulo, volta ao inicio
+	}
+	cout << "\n\tNodes ordenadas com sucesso" << endl;
 }
 
 int main() {
@@ -319,9 +340,12 @@ int main() {
 				break;
 			case 'C':
 			case 'c':	// lista ordenada? (y/n)
+				if (contar() > 1) cout << "\n\tLista ordenada? " << (listaOrdenada() ? "y" : "n") << endl;
 				break;
 			case 'D':
 			case 'd':	// ordena lista
+				ordernar();
+				listar();
 				break;
 			case 'E':
 			case 'e':	// conta nodes

@@ -85,7 +85,7 @@ void inserirInicio(int n, string nome) {
 	// se não existir lista, passa a existir.
 	if (PRIMEIRO == NULL) {
 		PRIMEIRO = NOVO;
-		cout << "\n\tNode inserido no inicio." << endl;
+		cout << "\n\tLista criada." << endl;
 	}
 	// se novo for menor que o primeiro, insere.
 	else if ((*NOVO).numero < (*PRIMEIRO).numero) {
@@ -263,7 +263,7 @@ void ordernar() {
 	while (((*ACTUAL).proximo != NULL) && (listaOrdenada() == false)) {													// enquanto o proximo não for nulo e a lista não estiver ordenada...
 		if ((*ACTUAL).numero > (*(*ACTUAL).proximo).numero) trocarNos((*ACTUAL).numero,(*(*ACTUAL).proximo).numero); 	// se o actual for maior que o proximo, troca os nós...
 		ACTUAL = (*ACTUAL).proximo; 																					// vai iterando...
-		if (((*ACTUAL).proximo == NULL) && (listaOrdenada() == false)) ACTUAL = PRIMEIRO;								// se a lista não estiver ordenada e o proximo for nulo, volta ao inicio
+		if (((*ACTUAL).proximo == NULL)) ACTUAL = PRIMEIRO;																// se o proximo for nulo, volta ao inicio
 	}
 	cout << "\n\tNodes ordenadas com sucesso" << endl;
 }

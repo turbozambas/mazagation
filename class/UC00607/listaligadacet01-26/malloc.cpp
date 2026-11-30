@@ -21,14 +21,41 @@ int contar() {
 	return contador;
 }
 
+// k - sizeof da struct
+int calcMem() {
+	No* ACTUAL = PRIMEIRO;
+	int totalMem=0;
+	while (ACTUAL != NULL) {
+		totalMem += sizeof(No);
+		ACTUAL = (*ACTUAL).proximo;
+	}
+	return totalMem;
+}
+
 // 1 - listar nodes
 void listar() {
+	int c = 1; // contador
 	cout << endl;
 	No* ACTUAL = PRIMEIRO;
 	while (ACTUAL != NULL) {
-		cout << "\t" << (*ACTUAL).numero << " " << (*ACTUAL).nome << endl;
+		cout << "\t#" << c << "\t" << ACTUAL << "\t" << (*ACTUAL).numero << " " << (*ACTUAL).nome << ((*ACTUAL).nome.size() < 5 ? "\t" : "") << "\t" << sizeof(No) << " bytes" << endl;
+		ACTUAL = (*ACTUAL).proximo;
+		c++;
+	}
+	cout << "\t";
+	int total = calcMem();
+	for (int i=0;i<50;i++) cout << "-";
+	cout << "\n\tTotal\t\t\t\t\t" << total << " bytes" << endl;
+}
+
+// check se n já existe.
+bool check(int n) {
+	No* ACTUAL= PRIMEIRO;
+	while (ACTUAL != NULL) {
+		if ((*ACTUAL).numero == n) return true;
 		ACTUAL = (*ACTUAL).proximo;
 	}
+	return false;
 }
 
 // b - Inicialização da lista com 3 nodes
@@ -46,13 +73,18 @@ void initLista() {
 void inserirInicio(int n, string nome) {
 	No* NOVO = new No{ n, nome, NULL };
 
+	// se não existir lista, passa a existir.
+	if (PRIMEIRO == NULL) {
+		PRIMEIRO = NOVO;
+		cout << "\n\tNode inserido no inicio." << endl;
+	}
 	// se novo for menor que o primeiro, insere.
-	if ((*NOVO).numero < (*PRIMEIRO).numero) {
+	else if ((*NOVO).numero < (*PRIMEIRO).numero) {
 		No* ACTUAL = PRIMEIRO;
 		PRIMEIRO = NOVO;
 		(*PRIMEIRO).proximo = ACTUAL;
-		cout << "\n\tBloco inserido no inicio." << endl;
-	} else cout << "\n\tBloco NAO inserido no inicio." << endl;
+		cout << "\n\tNode inserido no inicio." << endl;
+	} else cout << "\n\tNode NAO inserido no inicio." << endl;
 }
 
 // 3 - Inserir novo no fim
@@ -66,8 +98,8 @@ void inserirFim(int n, string nome) {
 	// se novo for maior que o ultimo, insere novo.
 	if ((*NOVO).numero > (*ACTUAL).numero) {
 		(*ACTUAL).proximo = NOVO;
-		cout << "\n\tBloco inserido no fim." << endl;
-	} else cout << "\n\tBloco NAO inserido no fim." << endl;
+		cout << "\n\tNode inserido no fim." << endl;
+	} else cout << "\n\tNode NAO inserido no fim." << endl;
 }
 
 // 4 - Inserir novo ao meio sem deixar inserir na cabeça e na cauda.
@@ -82,15 +114,17 @@ void inserirMeio(int n, string nome) {
 	if (((*ACTUAL).proximo != NULL) && ((*NOVO).numero > (*ACTUAL).numero)) {
 		(*NOVO).proximo = (*ACTUAL).proximo;
 		(*ACTUAL).proximo = NOVO;
-		cout << "\n\tBloco inserido ao meio." << endl;
-	} else cout << "\n\tBloco NAO inserido ao meio." << endl;
+		cout << "\n\tNode inserido ao meio." << endl;
+	} else cout << "\n\tNode NAO inserido ao meio." << endl;
 }
 
 // 5 - Inserir novo
 void inserir(int n, string nome) {
-	inserirInicio(n, nome);
-	inserirMeio(n, nome);
-	inserirFim(n, nome);
+	if (check(n)==false) {
+		inserirInicio(n, nome);
+		inserirMeio(n, nome);
+		inserirFim(n, nome);
+	} else cout << "\n\tNode NAO inserido" << endl;
 }
 
 // 6 - remove cabeça 
@@ -100,11 +134,11 @@ void removerInicio(int n) {
 		No* ACTUAL = PRIMEIRO;
 		PRIMEIRO = (*PRIMEIRO).proximo;
 		delete ACTUAL;
-		cout << "\n\tBloco removido no inicio" << endl;
-	} else cout << "\n\tBloco NAO removido no inicio" << endl;
+		cout << "\n\tNode removido no inicio" << endl;
+	} else cout << "\n\tNode NAO removido no inicio" << endl;
 }
 
-// 7 - remove fim
+// 7 - remove cauda
 void removerFim(int n) {
 	No* ACTUAL = PRIMEIRO;
 
@@ -115,8 +149,8 @@ void removerFim(int n) {
 	if (n == (*(*ACTUAL).proximo).numero) {
 		delete (*ACTUAL).proximo;
 		(*ACTUAL).proximo = NULL;
-		cout << "\n\tBloco removido no fim" << endl;
-	} else cout << "\n\tBloco NAO removido no fim" << endl;
+		cout << "\n\tNode removido no fim" << endl;
+	} else cout << "\n\tNode NAO removido no fim" << endl;
 }
 
 // 8 - remove ao meio, sem deixar remover no inicio ou no fim.
@@ -131,14 +165,16 @@ void removerMeio(int n) {
 		No* SEGUINTE = (*(*ACTUAL).proximo).proximo;
 		delete (*ACTUAL).proximo;
 		(*ACTUAL).proximo = SEGUINTE;
-		cout << "\n\tBloco removido ao meio" << endl;
-	} else cout << "\n\tBloco NAO removido ao meio" << endl;
+		cout << "\n\tNode removido ao meio" << endl;
+	} else cout << "\n\tNode NAO removido ao meio" << endl;
 }
 
 void remover(int n) {
-	removerInicio(n);
-	if (contar() > 2) removerMeio(n);
-	if (contar() > 1) removerFim(n);
+	if (check(n)) {
+		removerInicio(n);
+		if ((contar() > 2)) removerMeio(n);
+		if ((contar() > 1)) removerFim(n);
+	} else cout << "\n\tNode NAO removido" << endl;
 }
 
 // a - limpar lista
@@ -165,17 +201,6 @@ int pedirNumero(int numero) {
 	cout << "Insira um inteiro: ";
 	cin >> numero;
 	return numero;
-}
-
-// k - sizeof da struct
-void calcMem() {
-	No* ACTUAL = PRIMEIRO;
-	int totalMem=0;
-	while (ACTUAL != NULL) {
-		totalMem += sizeof(No);
-		ACTUAL = (*ACTUAL).proximo;
-	}
-	cout << "\n\tTamanho em memoria: " << totalMem << " bytes." << endl;
 }
 
 void trocarNos(int n1, int n2) {
@@ -220,8 +245,6 @@ void inverter() {
 		ACTUAL = SEGUINTE;
 	}
 	PRIMEIRO = ANTERIOR;
-	delete ANTERIOR;
-	delete SEGUINTE;
 }
 
 int main() {
@@ -303,6 +326,7 @@ int main() {
 			case 'E':
 			case 'e':	// conta nodes
 				contar();
+				cout << "\n\t" << contar() << " nodes." << endl;
 				break;
 			case 'F':
 			case 'f':	// ler dois números; trocar os nodes
@@ -323,7 +347,7 @@ int main() {
 				break;
 			case 'K':
 			case 'k':	// sizeof da struct
-				calcMem();
+				cout << "\n\tTamanho em memoria: " << calcMem() << " bytes." << endl;
 				break;
 			default:
 				break;

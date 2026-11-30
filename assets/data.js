@@ -12,7 +12,7 @@ const uc = {
 		"id": "UC00597",
 		"name": "COMUNICAR EM LÍNGUA PORTUGUESA NO SETOR DA INFORMÁTICA",
 		"hours": {
-			"complete": 6,
+			"complete": 8,
 			"total": 50
 		},
 		"instructor": 0
@@ -102,7 +102,7 @@ const uc = {
 		"id": "UC00607",
 		"name": "DESENVOLVER PROGRAMAS COMPLEXOS EM LINGUAGEM ESTRUTURADA",
 		"hours": {
-			"complete": 12,
+			"complete": 15,
 			"total": 50
 		},
 		"instructor": 1

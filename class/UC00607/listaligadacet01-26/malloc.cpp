@@ -129,11 +129,9 @@ void inserirMeio(int n, string nome) {
 
 // 5 - Inserir novo
 void inserir(int n, string nome) {
-	if (check(n)==false) {
-		inserirInicio(n, nome);
-		inserirMeio(n, nome);
-		inserirFim(n, nome);
-	} else cout << "\n\tNode ja existe..." << endl;
+	if (check(n)==false) inserirInicio(n, nome);
+	if (check(n)==false) inserirMeio(n, nome);
+	if (check(n)==false) inserirFim(n, nome);
 }
 
 // 6 - remove cabeça 
@@ -179,11 +177,9 @@ void removerMeio(int n) {
 }
 
 void remover(int n) {
-	if (check(n)) {
-		removerInicio(n);
-		if ((contar() > 2)) removerMeio(n);
-		if ((contar() > 1)) removerFim(n);
-	} else cout << "\n\tNode nao existe..." << endl;
+	if (check(n)) removerInicio(n);
+	if ((check(n)) && (contar() > 2)) removerMeio(n);
+	else if ((check(n)) && (contar() > 1)) removerFim(n);
 }
 
 // a - limpar lista
@@ -199,14 +195,16 @@ void apagarLista() {
 }
 
 // função simples para pedir um nome
-string pedirNome(string nome) {
+string pedirNome() {
+	string nome;
 	cout << "Insira um nome: ";
 	cin >> nome;
 	return nome;
 }
 
 // função simples para pedir um número
-int pedirNumero(int numero) {
+int pedirNumero() {
+	int numero;
 	cout << "Insira um inteiro: ";
 	cin >> numero;
 	return numero;
@@ -260,8 +258,8 @@ void inverter() {
 
 void ordernar() {
 	No* ACTUAL = PRIMEIRO;
-	while (((*ACTUAL).proximo != NULL) && (listaOrdenada() == false)) {													// enquanto o proximo não for nulo e a lista não estiver ordenada...
-		if ((*ACTUAL).numero > (*(*ACTUAL).proximo).numero) trocarNos((*ACTUAL).numero,(*(*ACTUAL).proximo).numero); 	// se o actual for maior que o proximo, troca os nós...
+	while ((listaOrdenada() == false)) {																				// enquanto a lista não estiver ordenada...
+		if (((*ACTUAL).numero > (*(*ACTUAL).proximo).numero)) trocarNos((*ACTUAL).numero,(*(*ACTUAL).proximo).numero); 	// se o actual for maior que o proximo, troca os nós...
 		ACTUAL = (*ACTUAL).proximo; 																					// vai iterando...
 		if (((*ACTUAL).proximo == NULL)) ACTUAL = PRIMEIRO;																// se o proximo for nulo, volta ao inicio
 	}
@@ -286,47 +284,47 @@ int main() {
 				listar();
 				break;
 			case '2':	// insere primeiro
-				n = pedirNumero(n);
-				nome = pedirNome(nome);
+				n = pedirNumero();
+				nome = pedirNome();
 				inserirInicio(n, nome);
 				listar();
 				break;
 			case '3':	// insere no fim
-				n = pedirNumero(n);
-				nome = pedirNome(nome);
+				n = pedirNumero();
+				nome = pedirNome();
 				inserirFim(n, nome);
 				listar();
 				break;
 			case '4': {	// insere ao meio
-				n = pedirNumero(n);
-				nome = pedirNome(nome);
+				n = pedirNumero();
+				nome = pedirNome();
 				inserirMeio(n, nome);
 				listar();
 				break;
 			}
 			case '5' :	// INSERE(completo)
-				n = pedirNumero(n);
-				nome = pedirNome(nome);
+				n = pedirNumero();
+				nome = pedirNome();
 				inserir(n, nome);
 				listar();
 				break;
 			case '6':	// remove cabeca
-				n = pedirNumero(n);
+				n = pedirNumero();
 				removerInicio(n);
 				listar();
 				break;
 			case '7':	// remove cauda
-				n = pedirNumero(n);
+				n = pedirNumero();
 				removerFim(n);
 				listar();
 				break;
 			case '8':	// remove ao meio
-				n = pedirNumero(n);
+				n = pedirNumero();
 				removerMeio(n);
 				listar();
 				break;
 			case '9':	// REMOVE (completo)
-				n = pedirNumero(n);
+				n = pedirNumero();
 				remover(n);
 				listar();
 				break;
@@ -355,8 +353,8 @@ int main() {
 			case 'F':
 			case 'f':	// ler dois números; trocar os nodes
 				int n1, n2;
-				n1 = pedirNumero(n);
-				n2 = pedirNumero(n);
+				n1 = pedirNumero();
+				n2 = pedirNumero();
 				trocarNos(n1,n2);
 				listar();
 				break;

@@ -176,6 +176,7 @@ void removerMeio(int n) {
 	} else cout << "\n\tNode NAO removido ao meio" << endl;
 }
 
+// 9 - remover
 void remover(int n) {
 	if (check(n)) removerInicio(n);
 	if ((check(n)) && (contar() > 2)) removerMeio(n);
@@ -237,6 +238,7 @@ void trocarNos(int n1, int n2) {
 	}
 	delete tempA;
 	delete tempB;
+	cout << "\n\tNodes trocadas" << endl;
 }
 
 // g - inverter lista
@@ -254,6 +256,7 @@ void inverter() {
 		ACTUAL = SEGUINTE;
 	}
 	PRIMEIRO = ANTERIOR;
+	cout << "\n\tLista invertida com sucesso" << endl;
 }
 
 void ordernar() {
@@ -263,7 +266,7 @@ void ordernar() {
 		ACTUAL = (*ACTUAL).proximo; 																					// vai iterando...
 		if (((*ACTUAL).proximo == NULL)) ACTUAL = PRIMEIRO;																// se o proximo for nulo, volta ao inicio
 	}
-	cout << "\n\tNodes ordenadas com sucesso" << endl;
+	if (listaOrdenada()) cout << "\n\tNodes ordenadas com sucesso" << endl;
 }
 
 int main() {

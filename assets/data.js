@@ -204,7 +204,7 @@ const uc = {
 			"complete": 0,
 			"total": 50
 		},
-		"instructor": 6
+		"instructor": 1
 	},
 	"23": {
 		"id": "UC00620",

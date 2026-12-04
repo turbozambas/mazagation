@@ -1,0 +1,42 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\IEFP\\Documents\\rpm\\mazagation\\class\\UC00607\\listaligadacet01-26\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E70CCABB-6D04-45EF-A538-9A6E37BEAB11}|malloc.vcxproj|C:\\Users\\IEFP\\Documents\\rpm\\mazagation\\class\\UC00607\\listaligadacet01-26\\malloc.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{E70CCABB-6D04-45EF-A538-9A6E37BEAB11}|malloc.vcxproj|solutionrelative:malloc.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "malloc.cpp",
+              "DocumentMoniker": "C:\\Users\\IEFP\\Documents\\rpm\\mazagation\\class\\UC00607\\listaligadacet01-26\\malloc.cpp",
+              "RelativeDocumentMoniker": "malloc.cpp",
+              "ToolTip": "C:\\Users\\IEFP\\Documents\\rpm\\mazagation\\class\\UC00607\\listaligadacet01-26\\malloc.cpp",
+              "RelativeToolTip": "malloc.cpp",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-11-30T09:08:22.811Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

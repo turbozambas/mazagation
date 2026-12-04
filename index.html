@@ -15,7 +15,7 @@
 		<ul class="list-group"></ul>
 	</content>
 	<footer>
-		<p>last update: Nov 30th 26</p>
+		<p>last update: Dec 4th 26</p>
 	</footer>
 </body>
 
@@ -52,14 +52,14 @@
 
 	let percentage=Math.round(completeHourCounter/totalHourCounter*100);
 	$("ul").append(`
-			<li class="list-group-item" title="Total">
-				<div class="details">
-					<p><span class="badge badge-outline theme-primary uc">Total</span></p><p>${completeHourCounter}/${totalHourCounter}h <span class="badge theme-primary percentage">${percentage}%</span></p>
-				</div>
-				<div class="progress" role="progressbar" aria-label="Example 1px high" aria-valuenow="${percentage}" aria-valuemin="0" aria-valuemax="100" style="height: 1px">
-					<div class="progress-bar bg-primary" style="width: ${percentage}%"></div>
-				</div>
-			</li>
-		`);
+		<li class="list-group-item" title="Total">
+			<div class="details">
+				<p><span class="badge badge-outline theme-primary uc">Total</span></p><p>${completeHourCounter}/${totalHourCounter}h <span class="badge theme-primary percentage">${percentage}%</span></p>
+			</div>
+			<div class="progress" role="progressbar" aria-label="Example 1px high" aria-valuenow="${percentage}" aria-valuemin="0" aria-valuemax="100" style="height: 1px">
+				<div class="progress-bar bg-primary" style="width: ${percentage}%"></div>
+			</div>
+		</li>
+	`);
 </script>
 </html>

@@ -3,7 +3,7 @@ const uc = {
 		"id": "UC00245",
 		"name": "DESENVOLVER ALGORITMOS",
 		"hours": {
-			"complete": 7,
+			"complete": 18,
 			"total": 25
 		},
 		"instructor": 5
@@ -30,7 +30,7 @@ const uc = {
 		"id": "UC00599",
 		"name": "INTERAGIR EM INGLÊS NAS ATIVIDADES DO SETOR DA INFORMÁTICA",
 		"hours": {
-			"complete": 22,
+			"complete": 26,
 			"total": 50
 		},
 		"instructor": 4
@@ -39,7 +39,7 @@ const uc = {
 		"id": "UC00600",
 		"name": "ANALISAR AS FUNÇÕES E ESTRUTURA DA ORGANIZAÇÃO",
 		"hours": {
-			"complete": 22,
+			"complete": 25,
 			"total": 25
 		},
 		"instructor": 3
@@ -66,7 +66,7 @@ const uc = {
 		"id": "UC00603",
 		"name": "CRIAR A ESTRUTURA DE UMA BASE DE DADOS E PROGRAMAR EM SQL",
 		"hours": {
-			"complete": 15,
+			"complete": 18,
 			"total": 50
 		},
 		"instructor": 2

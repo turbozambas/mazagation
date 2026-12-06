@@ -1,3 +1,5 @@
+const date = "Dec 6th 26";
+
 const uc = {
 	"0": {
 		"id": "UC00245",

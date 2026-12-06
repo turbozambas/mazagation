@@ -2,30 +2,30 @@ create database cettetpsi0126_14_infotech default character set utf8mb4 default 
 use cettetpsi0126_14_infotech;
 
 create table produtos(
-id int not null auto_increment,
-nome varchar(100) not null,
-categoria varchar(50) not null,
-marca varchar(50) not null,
-preco decimal(8,2) not null,
-stock int default 0,
-data_entrada date,
-origem varchar(30) default 'Portugal',
-ativo boolean default 1,
-primary key(id)
+	id int not null auto_increment,
+	nome varchar(100) not null,
+	categoria varchar(50) not null,
+	marca varchar(50) not null,
+	preco decimal(8,2) not null,
+	stock int default 0,
+	data_entrada date,
+	origem varchar(30) default 'Portugal',
+	ativo boolean default 1,
+	primary key(id)
 ) default charset=utf8mb4;
 
 create table clientes(
-id int not null auto_increment,
-nome varchar(100) not null,
-email varchar(100) not null unique,
-nif varchar(9) not null unique,
-nascimento date,
-sexo enum('M','F'),
-telefone varchar(15),
-nacionalidade varchar(30) default 'Portugal',
-data_registo date,
-ativo boolean default 1,
-primary key(id)
+	id int not null auto_increment,
+	nome varchar(100) not null,
+	email varchar(100) not null unique,
+	nif varchar(9) not null unique,
+	nascimento date,
+	sexo enum('M','F'),
+	telefone varchar(15),
+	nacionalidade varchar(30) default 'Portugal',
+	data_registo date,
+	ativo boolean default 1,
+	primary key(id)
 ) default charset=utf8mb4;
 
 insert into produtos (nome, categoria, marca, preco, stock, data_entrada, origem) values

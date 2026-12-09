@@ -104,7 +104,7 @@ const uc = {
 		"id": "UC00607",
 		"name": "DESENVOLVER PROGRAMAS COMPLEXOS EM LINGUAGEM ESTRUTURADA",
 		"hours": {
-			"complete": 15,
+			"complete": 19,
 			"total": 50
 		},
 		"instructor": 1

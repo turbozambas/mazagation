@@ -58,6 +58,7 @@ bool check(int n) {
 	return false;
 }
 
+// c - lista ordenada?
 bool listaOrdenada() {
 	No* ACTUAL= PRIMEIRO;
 	while ((*ACTUAL).proximo != NULL) {
@@ -259,6 +260,7 @@ void inverter() {
 	cout << "\n\tLista invertida com sucesso" << endl;
 }
 
+// d - ordenar lista
 void ordernar() {
 	No* ACTUAL = PRIMEIRO;
 	while ((listaOrdenada() == false)) {																				// enquanto a lista não estiver ordenada...

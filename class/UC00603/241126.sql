@@ -12,3 +12,6 @@ altura decimal (3,2),
 nacionalidade varchar(20) default 'Portugal',
 primary key (id)
 ) default charset = utf8mb4;
+
+
+alter table pessoas add column profissao varchar(30);

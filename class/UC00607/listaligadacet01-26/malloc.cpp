@@ -38,14 +38,14 @@ void listar() {
 	cout << endl;
 	No* ACTUAL = PRIMEIRO;
 	while (ACTUAL != NULL) {
-		cout << "\t#" << c << "\t" << ACTUAL << "\t" << (*ACTUAL).numero << " " << (*ACTUAL).nome << ((*ACTUAL).nome.size() < 5 ? "\t" : "") << "\t" << sizeof(No) << " bytes" << endl;
+		cout << "\t#" << c << "\t" << ACTUAL << "\t" << sizeof(No) << " bytes" << "\t" << (*ACTUAL).numero << " " << (*ACTUAL).nome << endl;
 		ACTUAL = (*ACTUAL).proximo;
 		c++;
 	}
 	cout << "\t";
 	int total = calcMem();
-	for (int i=0;i<50;i++) cout << "-";
-	cout << "\n\tTotal\t\t\t\t\t" << total << " bytes" << endl;
+	for (int i=0;i<60;i++) cout << "-";
+	cout << "\n\tTotal\t\t\t\t" << total << " bytes" << endl;
 }
 
 // check se n já existe.
@@ -70,9 +70,9 @@ bool listaOrdenada() {
 
 // b - Inicialização da lista com 3 nodes
 void initLista() {
-	PRIMEIRO = new No{ 10, "Ana", NULL };
-	SEGUNDO = new No{ 20, "Bruno", NULL };
-	TERCEIRO = new No{ 30, "Carla", NULL };
+	PRIMEIRO = new No{ 1, "Ana", NULL };
+	SEGUNDO = new No{ 5, "Bruno", NULL };
+	TERCEIRO = new No{ 10, "Carla", NULL };
 	(*PRIMEIRO).proximo = SEGUNDO;
 	(*SEGUNDO).proximo = TERCEIRO;
 	cout << "\n\tInicializado." << endl;
@@ -271,6 +271,17 @@ void ordernar() {
 	if (listaOrdenada()) cout << "\n\tNodes ordenadas com sucesso" << endl;
 }
 
+
+// y - Remover até ao primeiro par
+void removerAtePar() {
+	No* ACTUAL = PRIMEIRO;
+	while ((ACTUAL != NULL) && ((*ACTUAL).numero % 2 != 0)) {
+		int n = (*ACTUAL).numero;
+		ACTUAL = (*ACTUAL).proximo;
+		remover(n);
+	}
+}
+
 int main() {
 	int n = 0;
 	string nome = "Fulano";
@@ -284,6 +295,8 @@ int main() {
 		switch (op) {
 			case 'Y':	// apaga até primeiro par
 			case'y':
+				removerAtePar();
+				listar();
 				break;
 			case '1':	// listar	
 				listar();

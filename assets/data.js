@@ -1,4 +1,4 @@
-const date = "Dec 6th 26";
+const date = "Dec 13th 26";
 
 const uc = {
 	"0": {
@@ -32,7 +32,7 @@ const uc = {
 		"id": "UC00599",
 		"name": "INTERAGIR EM INGLÊS NAS ATIVIDADES DO SETOR DA INFORMÁTICA",
 		"hours": {
-			"complete": 26,
+			"complete": 30,
 			"total": 50
 		},
 		"instructor": 4
@@ -68,7 +68,7 @@ const uc = {
 		"id": "UC00603",
 		"name": "CRIAR A ESTRUTURA DE UMA BASE DE DADOS E PROGRAMAR EM SQL",
 		"hours": {
-			"complete": 18,
+			"complete": 28,
 			"total": 50
 		},
 		"instructor": 2
@@ -104,7 +104,7 @@ const uc = {
 		"id": "UC00607",
 		"name": "DESENVOLVER PROGRAMAS COMPLEXOS EM LINGUAGEM ESTRUTURADA",
 		"hours": {
-			"complete": 19,
+			"complete": 26,
 			"total": 50
 		},
 		"instructor": 1

@@ -1,60 +1,44 @@
 ﻿#include <string.h>
-#include <cstring>
-#include <time.h>
 #include <iostream>
 #include <string>		// stoi (), getline ()
 #include <conio.h>		// _getch ()
 #include <locale>		// para usar carateres nacionais
 #include <iomanip>		// para a formatação do output 
-#include <Windows.h>	// para o temporizador ou marca_passo
 #include <algorithm>	// para usar a transform string function
 #include <fstream>		// para trabalhar com file
 using namespace std;
 
-
-void intermitencia(int t) {
-	cout << "."; Sleep(t); cout << "."; Sleep(t);
-	cout << "."; Sleep(t); cout << "."; Sleep(t);
-	cout << "."; Sleep(t); cout << "."; Sleep(t);
-	cout << "."; Sleep(t);
+// Clear Screen (https://www.cppbetterexplained.com/posts/cpp-clear-console-screen/)
+void clearScreen() {
+	#ifdef _WIN32
+	    system("cls"); // Windows
+	#else
+	    system("clear"); // Linux/macOS
+	#endif
 }
 
-void beep_erro(char op) {
-	if (op != 27)
-	{
-		cout << "Opcao incorreta!";
-		Beep(440, 1000); //frequência, tempo
-		Sleep(500); //tempo
-	}
-}
-
+// Mostra menu
 void menu() {
-	system("cls");
-	cout << "  \nExercício prático - algoritmos diversos, com text file, funcões, strings, ...\n\n" << endl;
-	cout << "  L - Listar ficheiro                  D - Deletar ficheiro\n";
-	cout << "  N - Escrever No início (overwrite)   A - Acrescentar nome no fim \n";
-	cout << "  S - Substituir nome no ficheiro      P - Procurar nome no ficheiro\n";
-	cout << "  Z - InicialiZa ficheiro com 16 nomes C - Contar nomes no ficheiro \n";
-	cout << "  1 - Contar ocorrência de certo nome\n";
-	cout << "  2 - Inserir novo nome no início do ficheiro\n";
-	cout << "  3 - ...\n";
-	cout << "  4 - ...\n";
-	cout << "  5 - Inicializar com 16 nomes e respetivas idades\n";
-	cout << "  6 - Contar certa substring em todas os nomes do ficheiro\n";
-	cout << "  7 - Listar nomes e as idades (idade entre parêntesis) \n";
-	cout << "  8 - Ler 2 nomes; se existirem informa qual o mais velho\n\n";
-	cout << "  9 - ...\n";
-	cout << "  m - ...\n";
-	cout << "  n - \n";
-	cout << "  q - ...\n";
-	cout << "  ESC - sair\n";
+	cout << endl;
+	cout << "\tL - Listar ficheiro				D - Apagar ficheiro\n";
+	cout << "\tN - Escrever No início (overwrite)		A - Acrescentar nome no fim \n";
+	cout << "\tS - Substituir nome no ficheiro			P - Procurar nome no ficheiro\n";
+	cout << "\tZ - InicialiZa ficheiro com 16 nomes		C - Contar nomes no ficheiro \n\n";
+	cout << "\t1 - Contar ocorrência de certo nome\n";
+	cout << "\t2 - Inserir novo nome no início do ficheiro\n";
+	cout << "\t3 - ...\n";
+	cout << "\t4 - ...\n";
+	cout << "\t5 - Inicializar com 16 nomes e respetivas idades\n";
+	cout << "\t6 - Contar certa substring em todas os nomes do ficheiro\n";
+	cout << "\t7 - Listar nomes e as idades (idade entre parêntesis) \n";
+	cout << "\t8 - Ler 2 nomes; se existirem informa qual o mais velho\n";
+	cout << "\t0 - sair\n";
 }
 
 // Z - inicializar
 void inicializar() {
 	//podíamos omitir o modo, porque out é o caso omisso
 	ofstream fp("lista.txt", ofstream::out);
-
 	fp << "Ana Rita Cunha" << "\n";
 	fp << "Bela Costa Silva" << "\n";
 	fp << "Carlos Alberto Costa" << "\n";
@@ -72,25 +56,23 @@ void inicializar() {
 	fp << "Anabela Bastos Torres" << "\n";
 	fp << "Teodoro Armando Matos" << "\n";
 	fp.close();
-	cout << "Inicializado!"; intermitencia(100);
+	cout << "\n\tInicializado!\n";
 }
 
 // L - listar
 void listar() {
-	system("cls");
+	cout << endl;
 	string s;
 	ifstream fp("lista.txt");
-	if (!fp) cout << "Ficheiro vazio ou inexistente!"; //n�o � apontador? � porque correu mal...n�o existe!
+	if (!fp) cout << "\n\tFicheiro vazio ou inexistente!" << endl;
 	else {
-		while (getline(fp, s)) cout << s << endl; //traz linha do ficheiro para a string local 
-		fp.close(); //boas pr�ticas: n�o precimamos mais?  fechamos o recurso!
+		while (getline(fp, s)) cout << "\t" << s << endl; //traz linha do ficheiro para a string local 
+		fp.close();
 	}
-	intermitencia(300);
 }
 
 // N - escrever no inicio
 void inserirInicio() {
-	system("cls");
 	string s;
 	getline(cin, s);
 	ofstream fp("lista.txt");
@@ -100,7 +82,6 @@ void inserirInicio() {
 
 // A - escrever no fim
 void inserirFim() {
-	system("cls");
 	string s;
 	getline(cin, s);
 	ofstream fp("lista.txt",ios::app);
@@ -108,74 +89,53 @@ void inserirFim() {
 	fp.close();
 }
 
-// D - apagar ficheiro
-void apagar() {
-	remove("lista.txt");
-}
-
 // S - substituir
 void substituir() {
-	system("cls");
-	string antigo, novo,s;
-	cout << "Insira um nome a ser substituido: ";
+	string antigo, novo, s;
+	cout << "\n\tInsira um nome a ser substituido: ";
 	getline(cin, antigo);
-	cout << "Insira um nome novo: ";
+	cout << "\n\tInsira um nome novo: ";
 	getline(cin, novo);
 	
-	// ler ficheiro e testar se texto existe
+	// abrir stream para os dois ficheiros
 	ifstream fpin("lista.txt");
 	ofstream fpout("aux.txt");
 
-	if (!fpin) cout << "Ficheiro vazio ou inexistente!";
+	// verificar se lista.txt existe
+	if (!fpin) cout << "\n\tFicheiro vazio ou inexistente!" << endl;
 	else {
+		// obter cada linha da lista.txt
 		while (getline(fpin, s)) {
-			if (s == antigo) {
-				if (fpout.is_open()) fpout << novo << endl;
+			if (s == antigo) { // comparar se a linha da lista.txt é igual ao antigo
+				if (fpout.is_open()) fpout << novo << endl; // se sim, escreve o novo
 			}
-			else {
-				if (fpout.is_open()) fpout << s << endl;
-			}
+			else if (fpout.is_open()) fpout << s << endl; // senão, mantém o antigo
 		}
+		// fechar os streams
 		fpin.close();
 		fpout.close();
 
+		// file cleanup
 		remove("lista.txt");
 		rename("aux.txt", "lista.txt");
-		remove("aux.txt");
 	}
-	intermitencia(500);
 }
 
 int main() {
-	//locale::global(std::locale(""));
-	//1252 é o codepage LATIN1 que parece funcionar para nós (Portugal)
-	//1253 Greek, 1255 Hebrew, etc...
-	SetConsoleOutputCP(1252);
-	SetConsoleCP(1252);
+	clearScreen();
+	listar();
 	char op;
-	//string nome; string s; string nomeaprocurar, nomenovo;
-	int i;
-
-	SetConsoleTitle(TEXT("	    - TEXT FILE OPERATIONS - "));
-
-	//remove("lista.txt");
-	//ofstream fpapp("lista.txt");
-	//fpapp.close();
 	do {
 		menu();
-		op = _getch();
+		op = getch();
 		switch (op) {
-			case 'l': case 'L':listar();break;
-			case 'z': case 'Z':inicializar();break;
-			case 'n': case 'N':inserirInicio();break;
-			case 'a': case 'A':inserirFim();break;
-			case 'd': case 'D':apagar();break;
-			case 's': case 'S':substituir();break;
-
-			default: // -------------------------------------------- default
-				{ beep_erro(op); } 
+			case 'l': case 'L': listar(); break;
+			case 'z': case 'Z': inicializar(); break;
+			case 'n': case 'N': inserirInicio(); break;
+			case 'a': case 'A': inserirFim(); break;
+			case 'd': case 'D': remove("lista.txt"); break;
+			case 's': case 'S': substituir(); break;
 		}
-	} while (op != 27); // 27 ASCII code for ESC
-
-	cout << "\tAté breve.\n\n\n"; intermitencia(50);
+	} while (op != '0');
+	cout << "\tHasta siempre.\n\n\n";
 }
